@@ -4,9 +4,10 @@ export default function QuizTimer({ skip, TIMER }) {
   const [timeLeft, setTimeLeft] = useState(TIMER);
 
   useEffect(() => {
-    console.log("timeout");
+    console.log("new timeout");
     const timeOut = setTimeout(() => {
       skip();
+      console.log("timeout executed");
     }, TIMER);
 
     return () => {
@@ -15,8 +16,9 @@ export default function QuizTimer({ skip, TIMER }) {
   }, [TIMER, skip]);
 
   useEffect(() => {
-    console.log("interval");
+    console.log("new interval");
     const interval = setInterval(() => {
+      console.log("interval running");
       setTimeLeft((prev) => prev - 10);
     }, 10);
 
