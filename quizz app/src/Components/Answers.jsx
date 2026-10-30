@@ -32,6 +32,7 @@ export default function Answers({
           <li key={index} className="answer">
             <button
               className={cssClass}
+              disabled={answerStatus != ""}
               onClick={() => handleSelectedAnswer(answer)}
             >
               {answer}

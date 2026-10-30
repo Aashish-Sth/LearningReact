@@ -4,11 +4,9 @@ import questions from "../questions";
 import Questions from "./Questions";
 
 export default function Quiz() {
-  const [answerStatus, setAnswerStatus] = useState("");
   const [userAnswers, setUserAnswers] = useState([]);
 
-  const activeQusetionIndex =
-    answerStatus === "" ? userAnswers.length : userAnswers.length - 1;
+  const activeQusetionIndex = userAnswers.length;
 
   const quizComplete = activeQusetionIndex + 1 === questions.length;
 
@@ -16,26 +14,12 @@ export default function Quiz() {
     setUserAnswers((prevAnswerList) => [...prevAnswerList, ""]);
   }, []);
 
-  const handleSelectedAnswer = useCallback(
-    function handleSelectedAnswer(selectedAnswer) {
-      setAnswerStatus("answered");
+  const handleSelectedAnswer = useCallback(function handleSelectedAnswer(
+    selectedAnswer,
+  ) {
+    setUserAnswers((prevAnswerList) => [...prevAnswerList, selectedAnswer]);
+  }, []);
 
-      setTimeout(() => {
-        if (selectedAnswer === questions[activeQusetionIndex].answers[0]) {
-          setAnswerStatus("correct");
-        } else {
-          setAnswerStatus("wrong");
-        }
-
-        setTimeout(() => {
-          setAnswerStatus("");
-        }, 2000);
-      }, 1000);
-      setUserAnswers((prevAnswerList) => [...prevAnswerList, selectedAnswer]);
-    },
-    [activeQusetionIndex],
-  );
-  console.log(userAnswers); //checks if the answers state is updating or not
   if (quizComplete) {
     return (
       <div id="summary">
@@ -48,11 +32,8 @@ export default function Quiz() {
     <div id="quiz">
       <Questions
         key={activeQusetionIndex}
-        question={questions[activeQusetionIndex].text}
+        index={activeQusetionIndex}
         skip={skipQuestion}
-        answers={[...questions[activeQusetionIndex].answers]}
-        selectedAnswer={userAnswers[userAnswers.length - 1]}
-        answerStatus={answerStatus}
         handleSelectedAnswer={handleSelectedAnswer}
       ></Questions>
     </div>
