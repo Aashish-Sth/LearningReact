@@ -11,7 +11,7 @@ function App() {
   const [chosenCount, setChosenCount] = useState(0);
 
   function handleSetClick(number) {
-    setChosenCount(enteredNumber);
+    setChosenCount(number);
   }
 
   return (
@@ -19,7 +19,7 @@ function App() {
       <Header />
       <CounterInput setCounter={handleSetClick}></CounterInput>
       <main>
-        <Counter initialCount={chosenCount} />
+        <Counter key={chosenCount} initialCount={chosenCount} />
       </main>
     </>
   );
