@@ -7,6 +7,15 @@ export async function fetchPlaces() {
   return resData.places;
 }
 
+export async function fetchUserPlaces() {
+  const response = await fetch("http://localhost:3000/user-places");
+  const resData = await response.json();
+  if (!response.ok) {
+    throw new Error("An error occured");
+  }
+  return resData.places;
+}
+
 export async function updatePlaces(places) {
   const response = await fetch("http://localhost:3000/user-places", {
     method: "PUT",
