@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { fetchPlaces } from "../http.js";
+import { sortPlacesByDistance } from "../loc.js";
 import Error from "./Error.jsx";
 import Places from "./Places.jsx";
 
@@ -10,21 +12,24 @@ export default function AvailablePlaces({ onSelectPlace }) {
   useEffect(() => {
     async function fethPlaces() {
       setIsFetching(true);
-      const response = await fetch("http://localhost:3000/places");
-      const resData = await response.json();
       try {
-        if (!response.ok) {
-          throw new Error("An error occured");
-        }
-        setPlaces(resData.places);
+        const places = await fetchPlaces();
+        navigator.geolocation.getCurrentPosition((position) => {
+          const sortedLocations = sortPlacesByDistance(
+            places,
+            position.coords.latitude,
+            position.coords.longitude,
+          );
+          setPlaces(sortedLocations);
+          setIsFetching(false);
+        });
       } catch (error) {
         setError({
           message:
             error.message || "Couldn't fetch required data try again later",
         });
+        setIsFetching(false);
       }
-
-      setIsFetching(false);
     }
 
     fethPlaces();
