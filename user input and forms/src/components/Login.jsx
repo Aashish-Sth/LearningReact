@@ -1,21 +1,13 @@
-import { useState } from "react";
+import { useRef } from "react";
 
 export default function Login() {
+  const email = useRef("");
+  const password = useRef("");
+
   function handleSubmit(event) {
     event.preventDefault();
-    console.log("user email:" + enterdValues.email);
-    console.log("user password: " + enterdValues.password);
-  }
-  const [enterdValues, setEnteredValues] = useState({
-    email: "",
-    password: "",
-  });
-
-  function handleEnteredValues(identifier, event) {
-    setEnteredValues((prevValues) => ({
-      ...prevValues,
-      [identifier]: event.target.value,
-    }));
+    console.log("user email:" + email.current.value);
+    console.log("user password: " + password.current.value);
   }
 
   return (
@@ -25,24 +17,12 @@ export default function Login() {
       <div className="control-row">
         <div className="control no-margin">
           <label htmlFor="email">Email</label>
-          <input
-            value={enterdValues.email}
-            onChange={(event) => handleEnteredValues("email", event)}
-            id="email"
-            type="email"
-            name="email"
-          />
+          <input ref={email} id="email" type="email" name="email" />
         </div>
 
         <div className="control no-margin">
           <label htmlFor="password">Password</label>
-          <input
-            value={enterdValues.password}
-            onChange={(event) => handleEnteredValues("password", event)}
-            id="password"
-            type="password"
-            name="password"
-          />
+          <input ref={password} id="password" type="password" name="password" />
         </div>
       </div>
 
