@@ -3,19 +3,21 @@ import { useState } from "react";
 export default function Login() {
   function handleSubmit(event) {
     event.preventDefault();
-    console.log("user email:" + email);
-    console.log("user password: " + password);
+    console.log("user email:" + enterdValues.email);
+    console.log("user password: " + enterdValues.password);
   }
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [enterdValues, setEnteredValues] = useState({
+    email: "",
+    password: "",
+  });
 
-  function handleEmail(event) {
-    setEmail(event.target.value);
+  function handleEnteredValues(identifier, event) {
+    setEnteredValues((prevValues) => ({
+      ...prevValues,
+      [identifier]: event.target.value,
+    }));
   }
 
-  function handlePassword(event) {
-    setPassword(event.target.value);
-  }
   return (
     <form onSubmit={handleSubmit}>
       <h2>Login</h2>
@@ -24,8 +26,8 @@ export default function Login() {
         <div className="control no-margin">
           <label htmlFor="email">Email</label>
           <input
-            value={email}
-            onChange={handleEmail}
+            value={enterdValues.email}
+            onChange={(event) => handleEnteredValues("email", event)}
             id="email"
             type="email"
             name="email"
@@ -35,8 +37,8 @@ export default function Login() {
         <div className="control no-margin">
           <label htmlFor="password">Password</label>
           <input
-            value={password}
-            onChange={handlePassword}
+            value={enterdValues.password}
+            onChange={(event) => handleEnteredValues("password", event)}
             id="password"
             type="password"
             name="password"
