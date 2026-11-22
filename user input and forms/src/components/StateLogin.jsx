@@ -1,4 +1,5 @@
-import { useState } from "react";
+import UseInput from "../hooks/UseInput";
+import { hasMinLength, isEmail, isNotEmpty } from "../util/validation";
 import Input from "./Input";
 
 export default function StateLogin() {
@@ -7,34 +8,23 @@ export default function StateLogin() {
     console.log("user email:" + enterdValues.email);
     console.log("user password: " + enterdValues.password);
   }
-  const [enterdValues, setEnteredValues] = useState({
-    email: "",
-    password: "",
-  });
 
-  const [focus, setFocus] = useState({
-    email: false,
-    password: false,
-  });
+  const {
+    value: emailValue,
+    updateValue: updateEmailValue,
+    setFocus: setEmailFocus,
+    error: emailError,
+  } = UseInput("", (value) => isEmail(value) && isNotEmpty(value));
 
-  function inputBlur(identifier, value) {
-    setFocus((prevValue) => ({
-      ...prevValue,
-      [identifier]: value,
-    }));
-  }
-  console;
+  const {
+    value: passwordValue,
+    updateValue: updatePasswordValue,
+    setFocus: setPasswordFocus,
+    error: passwordError,
+  } = UseInput("", (value) => hasMinLength(value, 6));
 
   const isEmailValid = focus.email && !enterdValues.email.includes("@");
   const isPasswordValid = focus.password && !enterdValues.password < 6;
-
-  function handleEnteredValues(identifier, event) {
-    setEnteredValues((prevValues) => ({
-      ...prevValues,
-      [identifier]: event.target.value,
-    }));
-    setFocus(identifier, false);
-  }
 
   return (
     <form onSubmit={handleSubmit}>
@@ -45,20 +35,21 @@ export default function StateLogin() {
           lable={"Email"}
           id={"email"}
           name={"email"}
-          value={enterdValues.email}
-          onChange={(event) => handleEnteredValues("email", event)}
-          onBlur={() => inputBlur("email", true)}
-          error={isEmailValid && "Entered email is not valid"}
+          value={emailValue}
+          onChange={updateEmailValue}
+          onBlur={setEmailFocus}
+          error={emailError && "Entered email is not valid"}
         ></Input>
 
         <Input
           lable={"Password"}
           id={"password"}
           name={"password"}
-          value={enterdValues.password}
-          onChange={(event) => handleEnteredValues("password", event)}
-          onBlur={() => inputBlur("password", true)}
-          error={isPasswordValid && "Entered password is not valid"}
+          value={passwordValue}
+          type="password"
+          onChange={updatePasswordValue}
+          onBlur={setPasswordFocus}
+          error={passwordError && "Entered password is not valid"}
         ></Input>
       </div>
 
