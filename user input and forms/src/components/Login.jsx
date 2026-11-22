@@ -1,11 +1,17 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 export default function Login() {
   const email = useRef("");
   const password = useRef("");
-
+  const [emailError, setEmailError] = useState(false);
   function handleSubmit(event) {
     event.preventDefault();
+
+    if (!email.current.value.includes("@")) {
+      setEmailError(true);
+      return;
+    }
+    setEmailError(false);
     console.log("user email:" + email.current.value);
     console.log("user password: " + password.current.value);
   }
@@ -18,6 +24,9 @@ export default function Login() {
         <div className="control no-margin">
           <label htmlFor="email">Email</label>
           <input ref={email} id="email" type="email" name="email" />
+          <div className="control-error">
+            {emailError && <p>Please enter a valid email.</p>}
+          </div>
         </div>
 
         <div className="control no-margin">
