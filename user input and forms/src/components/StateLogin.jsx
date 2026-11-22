@@ -11,14 +11,27 @@ export default function StateLogin() {
     password: "",
   });
 
-  const isEmailValid =
-    enterdValues.email !== "" && !enterdValues.email.includes("@");
+  const [focus, setFocus] = useState({
+    email: false,
+    password: false,
+  });
+
+  function inputBlur(identifier, value) {
+    setFocus((prevValue) => ({
+      ...prevValue,
+      [identifier]: value,
+    }));
+  }
+  console;
+
+  const isEmailValid = focus.email && !enterdValues.email.includes("@");
 
   function handleEnteredValues(identifier, event) {
     setEnteredValues((prevValues) => ({
       ...prevValues,
       [identifier]: event.target.value,
     }));
+    setFocus(identifier, false);
   }
 
   return (
@@ -31,6 +44,7 @@ export default function StateLogin() {
           <input
             value={enterdValues.email}
             onChange={(event) => handleEnteredValues("email", event)}
+            onBlur={() => inputBlur("email", true)}
             id="email"
             type="email"
             name="email"
