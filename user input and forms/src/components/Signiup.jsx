@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 export default function Signup() {
   function handleSubmit(event) {
     event.preventDefault();
@@ -5,8 +7,16 @@ export default function Signup() {
     const values = Object.fromEntries(fd.entries());
     const acquitions = fd.getAll("acquisition");
     values.acquitions = acquitions;
+
+    if (values.password !== values["confirm-password"]) {
+      setPasswordsMatch(false);
+      return;
+    }
+    setPasswordsMatch(true);
     console.log(values);
   }
+
+  const [passwordsMatch, setPasswordsMatch] = useState(true);
   return (
     <form onSubmit={handleSubmit}>
       <h2>Welcome on board!</h2>
@@ -37,6 +47,9 @@ export default function Signup() {
             name="confirm-password"
             required
           />
+          <div className="control-error">
+            {!passwordsMatch && <p>Entered passwords do not match</p>}
+          </div>
         </div>
       </div>
 

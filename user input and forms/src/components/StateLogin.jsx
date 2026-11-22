@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Input from "./Input";
 
 export default function StateLogin() {
   function handleSubmit(event) {
@@ -25,6 +26,7 @@ export default function StateLogin() {
   console;
 
   const isEmailValid = focus.email && !enterdValues.email.includes("@");
+  const isPasswordValid = focus.password && !enterdValues.password < 6;
 
   function handleEnteredValues(identifier, event) {
     setEnteredValues((prevValues) => ({
@@ -39,31 +41,25 @@ export default function StateLogin() {
       <h2>Login</h2>
 
       <div className="control-row">
-        <div className="control no-margin">
-          <label htmlFor="email">Email</label>
-          <input
-            value={enterdValues.email}
-            onChange={(event) => handleEnteredValues("email", event)}
-            onBlur={() => inputBlur("email", true)}
-            id="email"
-            type="email"
-            name="email"
-          />
-          <div className="control-error">
-            {isEmailValid && <p>Please enter a valid email.</p>}
-          </div>
-        </div>
+        <Input
+          lable={"Email"}
+          id={"email"}
+          name={"email"}
+          value={enterdValues.email}
+          onChange={(event) => handleEnteredValues("email", event)}
+          onBlur={() => inputBlur("email", true)}
+          error={isEmailValid && "Entered email is not valid"}
+        ></Input>
 
-        <div className="control no-margin">
-          <label htmlFor="password">Password</label>
-          <input
-            value={enterdValues.password}
-            onChange={(event) => handleEnteredValues("password", event)}
-            id="password"
-            type="password"
-            name="password"
-          />
-        </div>
+        <Input
+          lable={"Password"}
+          id={"password"}
+          name={"password"}
+          value={enterdValues.password}
+          onChange={(event) => handleEnteredValues("password", event)}
+          onBlur={() => inputBlur("password", true)}
+          error={isPasswordValid && "Entered password is not valid"}
+        ></Input>
       </div>
 
       <p className="form-actions">
