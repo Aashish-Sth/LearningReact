@@ -1,10 +1,27 @@
+import { use, useActionState, useOptimistic } from "react";
+import { OpinionsContext } from "../store/opinions-context";
+
 export function Opinion({ opinion: { id, title, body, userName, votes } }) {
-  function upVoteAction() {
-    console.log("upVote");
+  const { upvoteOpinion, downvoteOpinion } = use(OpinionsContext);
+  async function upVoteAction() {
+    updateOptVotes("up");
+    await upvoteOpinion(id);
   }
-  function downVoteAction() {
-    console.log("downVote");
+  async function downVoteAction() {
+    updateOptVotes("down");
+    await downvoteOpinion(id);
   }
+
+  const [optimisticVotes, updateOptVotes] = useOptimistic(
+    votes,
+    (prevVotes, mode) => {
+      mode == "up" ? prevVotes + 1 : prevVotes - 1;
+    },
+  );
+  const [upVoteState, upAction, upVotePending] = useActionState(upVoteAction);
+  const [downVoteState, downAction, downVotePending] =
+    useActionState(downVoteAction);
+
   return (
     <article>
       <header>
@@ -13,7 +30,10 @@ export function Opinion({ opinion: { id, title, body, userName, votes } }) {
       </header>
       <p>{body}</p>
       <form className="votes">
-        <button formAction={upVoteAction}>
+        <button
+          formAction={upAction}
+          disabled={upVotePending || downVotePending}
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -31,9 +51,12 @@ export function Opinion({ opinion: { id, title, body, userName, votes } }) {
           </svg>
         </button>
 
-        <span>{votes}</span>
+        <span>{optimisticVotes}</span>
 
-        <button formAction={downVoteAction}>
+        <button
+          formAction={downAction}
+          disabled={upVotePending || downVotePending}
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
