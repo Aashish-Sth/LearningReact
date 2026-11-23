@@ -5,60 +5,59 @@ import {
   isEqualToOtherValue,
   isNotEmpty,
 } from "../util/validation";
+function signUpAction(prevState, formData) {
+  const values = Object.fromEntries(formData.entries());
+  const acquisition = formData.getAll("acquisition");
+  values.acquisition = acquisition;
+  const errors = [];
+  if (!isEmail(values.email) && !isNotEmpty(values.email)) {
+    errors.push("Please enter a valid email");
+  }
 
-export default function Signup() {
-  function signUpAction(prevState, formData) {
-    const values = Object.fromEntries(formData.entries());
-    const acquisition = formData.getAll("acquisition");
-    values.acquisition = acquisition;
-    const errors = [];
-    if (!isEmail(values.email) && !isNotEmpty(values.email)) {
-      errors.push("Please enter a valid email");
-    }
+  if (!hasMinLength(values.password, 6) && isNotEmpty(values.password)) {
+    errors.push("The pasword should contain atleast 6 characters");
+  }
 
-    if (!hasMinLength(values.password, 6) && isNotEmpty(values.password)) {
-      errors.push("The pasword should contain atleast 6 characters");
-    }
+  if (!isEqualToOtherValue(values.password, values["confirm-password"])) {
+    errors.push("Entered passwords do not match.");
+  }
 
-    if (!isEqualToOtherValue(values.password, values["confirm-password"])) {
-      errors.push("Entered passwords do not match.");
-    }
+  if (!isNotEmpty(values["first-name"]) || !isNotEmpty(values["last-name"])) {
+    errors.push("Please enter both your first and last name");
+  }
 
-    if (!isNotEmpty(values["first-name"]) || !isNotEmpty(values["last-name"])) {
-      errors.push("Please enter both your first and last name");
-    }
+  if (!isNotEmpty(values.role)) {
+    errors.push("Please select a role");
+  }
 
-    if (!isNotEmpty(values.role)) {
-      errors.push("Please select a role");
-    }
+  if (!values.terms) {
+    errors.push("Please agree to the terms and condition.");
+  }
 
-    if (!values.terms) {
-      errors.push("Please agree to the terms and condition.");
-    }
+  if (values.acquisition.length === 0) {
+    errors.push("Please select atleast one acquisition channel");
+  }
 
-    if (values.acquisition.length === 0) {
-      errors.push("Please select atleast one acquisition channel");
-    }
-
-    if (errors.length > 0) {
-      return {
-        errors,
-        enteredValues: {
-          email: values.email,
-          password: values.password,
-          confirmPassword: values["confirm-password"],
-          firstName: values["first-name"],
-          lastName: values["last-name"],
-          role: values.role,
-          acquisitions: values.acquisition,
-          terms: values.terms,
-        },
-      };
-    }
+  if (errors.length > 0) {
     return {
-      errors: null,
+      errors,
+      enteredValues: {
+        email: values.email,
+        password: values.password,
+        confirmPassword: values["confirm-password"],
+        firstName: values["first-name"],
+        lastName: values["last-name"],
+        role: values.role,
+        acquisitions: values.acquisition,
+        terms: values.terms,
+      },
     };
   }
+  return {
+    errors: null,
+  };
+}
+export default function Signup() {
   const [formValues, actionFunction] = useActionState(signUpAction, {
     errors: null,
   });

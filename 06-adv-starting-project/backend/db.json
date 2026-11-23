@@ -1,0 +1,32 @@
+{
+  "opinions": [
+    {
+      "id": 1795450280086,
+      "votes": 0,
+      "userName": "asdasdasdasd",
+      "title": "asdgggdgs",
+      "body": "Submitsdfsdfsdf"
+    },
+    {
+      "id": 1795449801296,
+      "votes": 0,
+      "userName": "asdasdsad",
+      "title": "asdasdasdwet",
+      "body": "ehyrhrsjr5jr4thjursth"
+    },
+    {
+      "id": 1,
+      "userName": "Maximilian Schwarzmüller",
+      "title": "Do yourself a favor and learn React!",
+      "body": "React is an amazing JavaScript library!\n\nDespite all it's shortcomings.",
+      "votes": 0
+    },
+    {
+      "id": 2,
+      "userName": "Maximilian Schwarzmüller",
+      "title": "React has more depth than you might first think!",
+      "body": "React is a great library to learn, but it's not just about the basics. Dive deeper!\nFor example with this course!",
+      "votes": 0
+    }
+  ]
+}
